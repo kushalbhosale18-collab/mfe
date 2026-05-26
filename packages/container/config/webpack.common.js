@@ -1,4 +1,4 @@
-
+const htmlwebpackPlugin = require('html-webpack-plugin'); // generates html file and injects bundles
 
 module.exports = {
   module: {
@@ -15,5 +15,10 @@ module.exports = {
             }
         }
     ]
-  }
+  },
+  plugins: [
+    new htmlwebpackPlugin({
+        template: './public/index.html'
+    })
+  ]
 };

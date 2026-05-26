@@ -1,5 +1,4 @@
 const { merge } = require('webpack-merge'); // merges common webpack 
-const htmlwebpackPlugin = require('html-webpack-plugin'); // generates html file and injects bundles
 const moduleFederationPlugin = require('webpack/lib/container/ModuleFederationPlugin'); // module federation plugin
 const packageJson = require('../package.json'); // dependencies from package.json
 
@@ -22,9 +21,6 @@ const devConfig = {
                 './MarketingApp': './src/bootstrap'
             },
             shared: ['react', 'react-dom'] // [packageJson] // can also be use to share all dependencies
-        }),
-        new htmlwebpackPlugin({
-            template: './public/index.html'
         })
     ]
 };
